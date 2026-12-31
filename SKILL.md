@@ -17,6 +17,7 @@ Turn the user's idea (often written in Persian, sometimes with reference images)
 | Model | Max chars | Negative prompt | Structure | Options |
 |---|---|---|---|---|
 | Kling 4.0 | 2000 | No | Visual rule, then timed beats with action and physics, simple camera moves, then `Sound:` | API 3-30 s; ImagineArt app up to 45 s; 720p/1080p; follows the start image |
+| Kling 4.5 (ImagineArt app) | longer accepted: a 3,351-character prompt went through in full in the app on Dec 31 2026 (observed, no official limit published) | No | Same as Kling 4.0 | up to 45 s in the app; seen at 480p, 16:9 |
 | Kling 3.0 Pro | about 2000 | No | Visual rule, up to 6 timed shots, `Sound:` | 3-15 s, 1080p |
 | Seedance 2.5 | 2000 | No | Visual rule first, `Shot 1 (0-3s): ...` timed shots, sound tied to the cuts | 4-30 s, 480p/720p/1080p, multi-shot in one clip |
 | MiniMax Hailuo H3 | 2000 | No | Subject and action, camera move, what stays still, stereo sound (left/right/centre) | 5-15 s, 480p/768p |
@@ -36,3 +37,4 @@ Sources: github.com/imagine-art/kling-4-api, seedance-2.5-api, minimax-h3-api an
 
 ## Changelog
 - 2026-12-31: first version; Kling app limit set to 45 s per the user's correction.
+- 2026-12-31: added Kling 4.5 row from an in-app test (3,351-character prompt accepted at 45 s).
