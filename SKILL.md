@@ -18,8 +18,8 @@ Turn the user's idea (often written in Persian, sometimes with reference images)
 ## Per-model rules (from official docs, checked Dec 31 2026)
 | Model | Max chars | Negative prompt | Structure | Options |
 |---|---|---|---|---|
-| Kling 4.0 | 2000 | No | Visual rule, then timed beats with action and physics, simple camera moves, then `Sound:` | API 3-30 s; ImagineArt app up to 45 s; 720p/1080p; follows the start image |
-| Kling 4.5 (ImagineArt app) | longer accepted: a 3,351-character prompt went through in full in the app on Dec 31 2026 (observed, no official limit published) | No | Same as Kling 4.0 | up to 45 s in the app; seen at 480p, 16:9 |
+| Kling 4.0 | 2000 | No | Visual rule, then timed beats with action and physics, simple camera moves, then `Sound:` | 3-30 s (API and app docs), 720p/1080p, follows the start image. For 45 s videos use Kling 4.5 |
+| Kling 4.5 (ImagineArt app) | longer accepted: a 3,351-character prompt went through in full in the app on Dec 31 2026 (observed, no official limit published) | No | Same as Kling 4.0 | 3-45 s, 480p-1080p, start and end frames (docs.imagine.art) |
 | Kling 3.0 Pro | about 2000 | No | Visual rule, up to 6 timed shots, `Sound:` | 3-15 s, 1080p |
 | Seedance 2.5 | 2000 | No | Visual rule first, `Shot 1 (0-3s): ...` timed shots, sound tied to the cuts | 4-30 s, 480p/720p/1080p, multi-shot in one clip |
 | MiniMax Hailuo H3 | 2000 | No | Subject and action, camera move, what stays still, stereo sound (left/right/centre) | 5-15 s, 480p/768p |
@@ -28,8 +28,12 @@ Turn the user's idea (often written in Persian, sometimes with reference images)
 | Flux 3 / Flux 2 | 30-80 words is best | No; reframe what to avoid positively | Front-loaded: subject, action, style, setting, lighting, camera | many aspect ratios, 1K/2K/4K |
 | ImagineArt 2.0 | about 2000 | No | Subject, action, setting, then style, lighting, camera; `@Image1` for references | 1:1 to 21:9, 1K/2K/4K |
 | Seedream 5.5 | about 2000 | No | Medium and lens framing first, then subject, action, setting, lighting | 7 aspect ratios, 1K/2K |
-| HappyWan (ImagineArt app) | the app field accepts 20,000 characters (observed Dec 31 2026); keep it much shorter | No | Visual rule, then a few timed beats, `Sound:` | up to 45 s in the app, Generate Audio toggle, 13.5 credits for 45 s at 480p (observed) |
+| HappyWan (ImagineArt app, Alibaba) | the app field accepts 20,000 characters (observed Dec 31 2026); keep it much shorter | No | Visual rule, then a few timed beats, `Sound:` | 4-45 s, 480p-1080p, audio, start and end frames (docs.imagine.art); 13.5 credits for 45 s at 480p (observed) |
 | Other app models | about 2000 | Only if the app shows a field for it | Subject, action, setting, camera, style, lighting, optional sound | the app's own limits |
+
+Other app models and their official limits (docs.imagine.art, checked Jan 1 2027). Use the general structure and the bug check for these:
+- Video: Seedance 2.6, 4-30 s at 720p-4K, with start and end frames and consistent characters. Flux 3 video, 5-20 s at 720p-1080p. Flux 3 Max, 5-20 s at 720p. Happy Horse, 3-15 s at 720p-1080p. Kling 3.0 4K, 3-15 s. Kling 3.0 Turbo Pro, 5-15 s at 1080p. Seedance 2.0 Mini, 5-15 s at 480p-720p. Wan 3, 5-30 s at 480p-1080p. xAI Grok 1.5, 5-15 s at 480p-720p. Google Omni Flash, 3-10 s at 720p. Kling O3, 5-10 s at 1080p. LTX 2.3, 6-10 s at 1080p-2160p.
+- Image: Nano Banana 3, 1K-8K with 14 aspect ratios. Kling v4 image, 2K-8K. GPT Image 2.6 Flare and 2.6 Sunburst, 1K-4K with 9 aspect ratios. Flux 3.1, 1K-4K with 14 aspect ratios. Also Grok Image 2, Qwen Image 3, Ideogram v4.6, Krea 3 and Muse Image 2. For small or dense text, ImagineArt still recommends GPT Image 2.5 Sunburst.
 
 Sources: github.com/imagine-art/kling-4-api, seedance-2.5-api, minimax-h3-api and magi-2-api; docs.imagine.art/ai-models/image-models and /video-models; docs.bfl.ai prompting guides; Google Cloud's Veo prompt guide (cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide). Never invent a rule that isn't in this table or in a source. When something is unknown, say so and use the general structure.
 
@@ -437,6 +441,7 @@ Run this on every prompt before giving it to the user. Fix each failure, then ch
 - 2026-12-31: first version; Kling app limit set to 45 s per the user's correction.
 - 2026-12-31: added Kling 4.5 row from an in-app test (3,351-character prompt accepted at 45 s).
 - 2026-12-31: added per-model weaknesses, breaking prompt patterns and bug-free templates for Kling 4.0/4.5, Kling 3.0 Pro, Seedance 2.5, MiniMax Hailuo H3, Magi 2, Veo 3.1, Flux 3/2, ImagineArt 2.0, Seedream 5.5, Midjourney V7, Nano Banana, GPT Image, Ideogram, Runway, Wan and PixVerse, plus "other app models" (with one HappyWan observation); added the "Before sending: bug check" checklist and step 5-6.
+- 2027-01-01: weekly check against docs.imagine.art; set the official Kling 4.5 (3-45 s) and HappyWan (4-45 s) limits; Kling 4.0 is 3-30 s; listed new app models with their limits.
 
 ## Sources for the weaknesses section
 - Official: github.com/imagine-art/kling-4-api, seedance-2.5-api, minimax-h3-api, magi-2-api READMEs; docs.imagine.art/ai-models/video-models, /ai-models/image-models, /ai-models/image/imagineart-2-0; Google Cloud "Ultimate prompting guide for Veo 3.1" and "Ultimate Nano Banana 3 prompting guide"; Google DeepMind Nano Banana prompt guide; BFL FLUX prompting guide (building a good prompt, technical parameters); Runway "Gen-4 Video Prompting Guide"; Midjourney docs "Prompt Basics", "No", "Text Generation"; OpenAI Cookbook GPT-Image prompting guide; Ideogram docs "Prompting Basics" and "Fix Common Problems"; Alibaba Cloud Model Studio "Video generation prompt guide"; BytePlus "Seedream 4.0-4.5 prompt guide"; PixVerse "PixVerse V7 Prompt Guide"; ImagineArt "Seedream 5.5 Review".
